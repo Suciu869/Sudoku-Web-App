@@ -1,0 +1,337 @@
+/* Grila Sudoku */
+
+
+
+
+
+
+
+.container
+{
+    background-color: #c0c0c0;
+    padding: 50px;
+    margin: 0 100px;
+    border-radius: 15px;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===== Butoane generale ===== */
+button {
+    background-color: #8B0000;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+button:hover {
+    background-color: #a30000;
+    transform: scale(1.05);
+}
+
+/* ===== Card pentru informații jucător / timer ===== */
+.info-panel {
+    background-color: rgba(255, 255, 255, 0.6);
+    padding: 10px 20px;
+    border-radius: 10px;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+/* Dark mode pt info panel */
+body.dark .info-panel {
+    background-color: rgba(0, 0, 0, 0.3);
+    color: white;
+}
+
+/* ===== Stil pentru titluri ===== */
+h1, h2, h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: bold;
+    color: #333;
+}
+
+body.dark h1, 
+body.dark h2, 
+body.dark h3 {
+    color: #ddd;
+}
+
+/* ===== Centrăm totul mai frumos în pagină ===== */
+.main-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* ===== Fade-in pe container la încărcare ===== */
+.container {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== Toast-style feedback pentru validare ===== */
+#feedback {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #f0f0f0;
+    color: #333;
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+    z-index: 1000;
+}
+
+#feedback.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Dark mode feedback */
+body.dark #feedback {
+    background-color: #333;
+    color: #fff;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 40px);
+    grid-template-rows: repeat(9, 40px);
+    gap: 2px;
+    margin: 20px auto;
+    width: fit-content;
+    border: 2px solid #000;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+/* Celulele principale */
+.main-grid-cell {
+    width: 40px;
+    height: 40px;
+    text-align: center;
+    line-height: 40px;
+    font-size: 20px;
+    border: 1px solid #000;
+    font-weight: bold;
+    user-select: none;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+    cursor: default;
+}
+
+/* Celulele inactive (preset) */
+.main-grid-cell {
+    background-color: #d3d3d3;
+    color: #333;
+}
+
+/* Celulele marcate (selectabile) */
+.marked-cell {
+    background-color: #e6f7ff;
+    border: 1px solid #66b3ff;
+    cursor: pointer;
+    transition: filter 0.3s;
+}
+.marked-cell:hover {
+    filter: brightness(1.5);
+}
+
+/* Borduri groase pentru delimitarea blocurilor Sudoku */
+.border-left-bold {
+    border-left: 3px solid black;
+}
+.border-top-bold {
+    border-top: 3px solid black;
+}
+.border-right-bold {
+    border-right: 3px solid black;
+}
+.border-bottom-bold {
+    border-bottom: 3px solid black;
+}
+
+/* Inputurile din celule */
+.sudoku-input {
+    border: none;
+    background-color: transparent;
+    outline: none;
+    font-size: 20px;
+    text-align: center;
+    width: 100%;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bold;
+    color: #333;
+    transition: background-color 0.3s, border 0.3s, color 0.3s;
+    cursor: text;
+}
+
+/* Stil pentru inputuri incorecte */
+.wrong-input {
+    background-color: #ff4d4d;
+    border: 2px solid #ff1a1a;
+    transition: background-color 0.3s, border 0.3s;
+}
+
+/* Stil pentru inputuri corecte */
+.correct-input {
+    background-color: #b3ffb3;
+    border: 2px solid #66ff66;
+    transition: background-color 0.3s, border 0.3s;
+}
+
+/* Font global */
+* {
+    font-family: 'Times New Roman', Times, serif;
+}
+
+/* Timer joc */
+#game-time {
+    display: flex;
+    gap: 5px;
+    font-size: 20px;
+}
+
+/* ==== LIGHT MODE ==== */
+body.light {
+    background-color: #f0f0f0;
+    color: black;
+}
+
+body.light .game-grid {
+    border-color: #000;
+    background-color: #fff;
+}
+
+body.light .main-grid-cell {
+    background-color: #d3d3d3;
+    color: #333;
+    border-color: #000;
+}
+
+body.light .marked-cell {
+    background-color: #e6f7ff;
+    border-color: #66b3ff;
+    color: black;
+}
+
+body.light .sudoku-input {
+    color: #333;
+}
+
+body.light .wrong-input {
+    background-color: #ff4d4d;
+    border-color: #ff1a1a;
+}
+
+body.light .correct-input {
+    background-color: #b3ffb3;
+    border-color: #66ff66;
+}
+
+/* ==== DARK MODE ==== */
+body.dark {
+    background-color: #0a0a0a !important;
+    color: white;
+}
+
+body.dark .game-grid {
+    border-color: #ccc;
+    background-color: #121212;
+}
+
+body.dark .main-grid-cell {
+    background-color: #2b2b2b;
+    color: #eee;
+    border-color: #555;
+}
+
+body.dark .marked-cell {
+    background-color: #004466;
+    border-color: #3399ff;
+    color: white;
+}
+
+body.dark .sudoku-input {
+    color: #eee;
+    background-color: transparent;
+}
+
+body.dark .wrong-input {
+    background-color: #b33131;
+    border-color: #ff4d4d;
+}
+
+body.dark .correct-input {
+    background-color: #336633;
+    border-color: #66ff66;
+}
+
+/* Dark mode buttons */
+body.dark button {
+    background-color: #333 !important;
+    color: white;
+}
+body.dark button:hover {
+    background-color: #555 !important;
+}
+
+/* Tranziții globale pentru schimbare lină */
+.game-grid,
+.main-grid-cell,
+.marked-cell,
+.sudoku-input,
+.wrong-input,
+.correct-input {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+
+

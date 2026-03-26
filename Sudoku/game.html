@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudoku</title>
+    <link rel="stylesheet" href="css/gameStyle.css">
+    <link rel="icon" href="imagini/image.png" type="image/png">
+    <meta name="theme-color" content="#fff">
+</head>
+<body class="light">
+
+    <div class="container">
+    <div class="game-header">
+        <div id="player_name">Jucător</div>
+        <div id="game-level">Nivel</div>
+
+        <div id="game-time">
+        <div id ='minute'>00</div>:<div id="secunde">00</div>:<div id="milisecunde">00</div>
+        </div>
+    </div>
+
+    <div class="game-grid" id="game-grid">
+        <!-- 81 de celule (9x9) -->
+        <!-- Le vom genera din JS -->
+    </div>
+
+    
+
+    <div class="controls">
+        
+        <button id="btn-pause" onclick="pauseCronometre()">Break</button>
+        <button id="btn-new-game" onclick="
+rezultsFunction(sudokuMatrix, sudokuMatrixSolved);
+        viewResults(); timeLoad()">Check</button>
+    </div>
+</div>
+    
+</body>
+</html>
+
+
+<script src = "js/dark-light-Mode.js"></script>
+<script src="js/gameJs.js"></script>
+<script src="js/cronometruJs.js"></script>
+<script src="js/displayRezults.js"></script>

@@ -1,0 +1,13 @@
+# Fisiere cu chei secrete (Parole Firebase)
+js/dataBase.js
+
+# Fisiere de sistem (generate de Mac sau Windows)
+.DS_Store
+Thumbs.db
+
+# Fisiere generate de editorul de cod (ex: VS Code)
+.vscode/
+.idea/
+
+# Daca vei folosi vreodata pachete NPM (Node.js)
+node_modules/
